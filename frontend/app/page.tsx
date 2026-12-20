@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 const books = [
   {
@@ -210,7 +211,7 @@ export default function Home() {
 
         <div className="mt-9 grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4">
           {filteredBooks.map((book) => (
-            <article key={book.id} className="group">
+            <Link href={`/books/${book.id}`} key={book.id} className="group block">
               <div className={`relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg ${book.cover} p-5 shadow-sm transition duration-300 group-hover:-translate-y-1 group-hover:shadow-lg`}>
                 <div className="absolute inset-3 border border-current opacity-20" />
                 <div className={`relative text-center ${book.text}`}>
@@ -244,7 +245,7 @@ export default function Home() {
                   {book.category}
                 </p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
 
